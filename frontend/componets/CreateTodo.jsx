@@ -1,0 +1,52 @@
+import { useState } from "react";
+
+export function CreateTodo() {
+  // Sub states
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+
+  return (
+    <div>
+      <input
+        style={{ margin: 10, padding: 10 }}
+        type="text"
+        placeholder="title"
+        onChange={function (e) {
+          const value = e.target.value;
+          setTitle(value);
+        }}
+      />
+      <br />
+      <input
+        style={{ margin: 10, padding: 10 }}
+        type="text"
+        placeholder="description"
+        onChange={function (e) {
+          const value = e.target.value;
+          setDescription(value);
+        }}
+      />
+      <br />
+      <button
+        style={{ margin: 10, padding: 10 }}
+        onClick={() => {
+          fetch("http://localhost:3000/todos", {
+            method: "POST",
+            body: JSON.stringify({
+              title: title,
+              description: description,
+            }),
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }).then(async function (res) {
+            const json = await res.json();
+            alert("ToDo added");
+          });
+        }}
+      >
+        Add a to do
+      </button>
+    </div>
+  );
+}
